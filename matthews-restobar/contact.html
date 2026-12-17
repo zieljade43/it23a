@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Contact Matthew’s Restobar in Diclum, Manolo Fortich." name="description"/>
+<title>Contact | Matthew’s Restobar</title>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="js/config.js"></script>
+<script defer="" src="js/main.js"></script>
+<script defer="" src="js/data.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="index.html">Matthew’s Restobar</a>
+<button aria-controls="nav" aria-expanded="false" id="menu">Menu</button>
+<nav aria-label="Main" id="nav"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="menu.html">Menu</a></li><li><a href="catering.html">Catering</a></li><li><a href="gallery.html">Gallery</a></li><li><a aria-current="page" href="contact.html">Contact</a></li></ul></nav>
+<button aria-pressed="false" id="theme">Dark mode</button>
+</header>
+<main id="main">
+<section><h1>Contact us</h1><p>Call or text <a href="tel:+639350961062">0935 096 1062</a>, or send us an inquiry below.</p>
+<form id="inquiry" novalidate="">
+<label for="name">Name</label><input aria-describedby="name-e" autocomplete="name" id="name" minlength="2" required=""/><span class="err" id="name-e"></span>
+<label for="phone">Mobile number</label><input aria-describedby="phone-e" autocomplete="tel" id="phone" pattern="(09|\+639)[0-9]{9}" placeholder="09XXXXXXXXX" required="" type="tel"/><span class="err" id="phone-e"></span>
+<label for="email">Email (optional)</label><input aria-describedby="email-e" autocomplete="email" id="email" type="email"/><span class="err" id="email-e"></span>
+<label for="message">Message</label><textarea aria-describedby="message-e" id="message" minlength="10" required="" rows="5"></textarea><span class="err" id="message-e"></span>
+<p>We save your details only to answer your inquiry.</p><button class="btn">Send inquiry</button><p id="status" role="status"></p></form></section>
+</main>
+<footer><p>Zone 2 Sayre Highway, Diclum, Manolo Fortich, Bukidnon 8703</p><p data-db="contacts"><a href="tel:+639350961062">0935 096 1062</a> (page), <a href="tel:+639452159858">0945 215 9858</a> (Globe), <a href="tel:+639472068361">0947 206 8361</a> (Smart)</p><p>Facebook: @MatthewsRestobar</p></footer>
+</body>
+</html>

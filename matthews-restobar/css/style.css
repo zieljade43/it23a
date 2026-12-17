@@ -1,0 +1,538 @@
+
+/* =================================
+   MATTHEW'S RESTOBAR
+   Elegant Burgundy Fine Dining Theme
+================================= */
+
+:root {
+    --bg: #FFF8F2;
+    --text: #342326;
+    --card: #FFFFFF;
+
+    --brand: #6E1F2C;
+    --brand-dark: #4A1420;
+    --brand-light: #8B3545;
+
+    --accent: #D4AF70;
+    --line: #E8DAD5;
+
+    --white: #FFFFFF;
+    --muted: #806D6D;
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+    --bg: #1D1417;
+    --text: #F8EBE7;
+    --card: #2A1C21;
+    --line: #594047;
+    --muted: #C4ACAA;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font: 1rem/1.7 'Poppins', sans-serif;
+    transition: background .3s, color .3s;
+}
+
+/* HEADINGS */
+h1, h2, h3, .brand {
+    font-family: Georgia, serif;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    color: var(--brand);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    color: var(--brand);
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin-bottom: 1.2rem;
+}
+
+h3 {
+    color: var(--brand);
+    margin-bottom: .7rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ACCESSIBILITY */
+.skip {
+    position: absolute;
+    left: -999px;
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background: white;
+    color: black;
+    padding: .5rem;
+    z-index: 100;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* HEADER */
+.site {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 7%;
+    background: var(--brand-dark);
+    color: var(--white);
+    box-shadow: 0 3px 15px rgba(0,0,0,.15);
+    position: relative;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--white);
+    text-decoration: none;
+    margin-right: auto;
+    letter-spacing: .5px;
+}
+
+#menu, #theme {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--accent);
+    border-radius: 30px;
+    padding: .5rem 1rem;
+    cursor: pointer;
+}
+
+#menu:hover, #theme:hover {
+    background: var(--accent);
+    color: var(--brand-dark);
+}
+
+/* NAVIGATION */
+nav {
+    width: 100%;
+    order: 3;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: .5rem;
+}
+
+nav a {
+    display: block;
+    padding: .6rem .8rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: .3s ease;
+}
+
+nav a:hover,
+nav a[aria-current] {
+    background: rgba(255,255,255,.12);
+    color: var(--accent);
+}
+
+.js nav {
+    display: none;
+}
+
+.js nav.open {
+    display: block;
+}
+
+/* MAIN CONTENT */
+main {
+    width: 100%;
+    overflow: hidden;
+}
+
+section, footer {
+    max-width: 1150px;
+    margin: auto;
+    padding: 4rem 2rem;
+}
+
+/* HERO SECTION */
+.hero {
+    padding-block: 7rem;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(55, 15, 24, .76),
+            rgba(55, 15, 24, .76)
+        ),
+        var(--brand-dark);
+    color: white;
+}
+
+.hero h1 {
+    color: var(--white);
+    max-width: 850px;
+    margin: 0 auto 1.5rem;
+}
+
+.hero p {
+    color: #F5E7E3;
+    max-width: 650px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+}
+
+/* SECTION INTRO */
+section > h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+section > p {
+    max-width: 750px;
+    margin: 0 auto 1rem;
+    text-align: center;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* CARDS */
+article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brand);
+    border-radius: 12px;
+    padding: 1.7rem;
+    box-shadow: 0 5px 20px rgba(75, 24, 35, .07);
+    transition: transform .3s, box-shadow .3s;
+}
+
+article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(75, 24, 35, .12);
+}
+
+article h2 {
+    font-size: 1.5rem;
+    margin-bottom: .8rem;
+    text-align: left;
+}
+
+article p {
+    color: var(--muted);
+}
+
+/* BUTTONS */
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--brand);
+    color: var(--white);
+    border: 1px solid var(--brand);
+    border-radius: 30px;
+    padding: .85rem 1.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.btn:hover {
+    background: var(--brand-dark);
+    border-color: var(--brand-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* IMAGES */
+.shot {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.shot:hover {
+    opacity: .9;
+}
+
+.shot img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+figure {
+    margin: 0;
+}
+
+.dish {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* GALLERY */
+figure .shot {
+    width: 100%;
+}
+
+/* DIALOG */
+dialog {
+    width: min(90vw, 48rem);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: auto;
+    background: var(--card);
+    color: var(--text);
+}
+
+dialog::backdrop {
+    background: rgba(20, 8, 12, .8);
+}
+
+dialog img {
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    margin-bottom: .5rem;
+}
+
+/* FORMS */
+form {
+    display: grid;
+    gap: .8rem;
+    max-width: 550px;
+    margin: 2rem auto;
+}
+
+label {
+    font-weight: 600;
+    color: var(--brand);
+}
+
+input, textarea, select {
+    width: 100%;
+    font: inherit;
+    padding: .85rem;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--card);
+    color: var(--text);
+    transition: border .3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--brand);
+    outline: none;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+[aria-invalid="true"] {
+    border: 2px solid #C0392B;
+}
+
+.err {
+    min-height: 1.2em;
+    color: #C0392B;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+}
+
+caption {
+    font: bold 1.4rem Georgia, serif;
+    color: var(--brand);
+    text-align: left;
+    padding-bottom: 1rem;
+}
+
+th, td {
+    padding: .8rem;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    text-align: left;
+    color: var(--brand);
+}
+
+td {
+    text-align: right;
+}
+
+/* FIND US */
+#find-us article {
+    background: var(--brand-dark);
+    color: white;
+    border: none;
+    border-left: 5px solid var(--accent);
+}
+
+#find-us article h2 {
+    color: var(--white);
+}
+
+#find-us article p {
+    color: #F5E7E3;
+}
+
+/* FOOTER */
+footer {
+    max-width: none;
+    background: var(--brand-dark);
+    color: white;
+    text-align: center;
+    border-top: 3px solid var(--accent);
+    padding: 3rem 1.5rem;
+    margin-top: 3rem;
+}
+
+footer p {
+    color: #EBDAD8;
+    margin-bottom: .5rem;
+}
+
+footer a {
+    color: var(--accent);
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* RESPONSIVE DESIGN */
+@media (min-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section, footer {
+        padding: 4rem 2.5rem;
+    }
+}
+
+@media (min-width: 900px) {
+    #menu {
+        display: none;
+    }
+
+    nav, .js nav {
+        display: block;
+        width: auto;
+        order: 0;
+    }
+
+    nav ul {
+        flex-direction: row;
+        gap: .5rem;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    body {
+        font-size: 1.05rem;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 599px) {
+    .site {
+        padding: 1rem;
+    }
+
+    .brand {
+        font-size: 1.3rem;
+    }
+
+    section, footer {
+        padding: 2.5rem 1.2rem;
+    }
+
+    .hero {
+        padding-block: 5rem;
+    }
+
+    article {
+        padding: 1.3rem;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
