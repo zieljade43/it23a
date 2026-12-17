@@ -536,3 +536,18 @@ footer a:hover {
         animation-duration: .01ms !important;
     }
 }
+/* Readable text in dark mode */
+:root[data-theme="dark"] main :is(h1, h2, h3, caption, th, label, a:not(.btn)) {
+  color: #f3c1b3;
+}
+:root[data-theme="dark"] .hero h1 {
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) main :is(h1, h2, h3, caption, th, label, a:not(.btn)) {
+    color: #f3c1b3;
+  }
+  :root:not([data-theme="light"]) .hero h1 {
+    color: #fff;
+  }
+}
